@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>Góc Học Tập Lớp 1 VIP Pro</title>
+<style>
+  * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, sans-serif; user-select: none; }
+  body { margin: 0; background: linear-gradient(135deg, #ff9a9e 0%, #fad0c4 100%); min-height: 100vh; display: flex; justify-content: center; align-items: center; padding: 12px; color: #2d3436; overflow-x: hidden; }
+  canvas#fw { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 999; }
+  .app { background: #fff; width: 100%; max-width: 460px; border-radius: 26px; box-shadow: 0 12px 30px rgba(0,0,0,0.18); padding: 18px; position: relative; z-index: 10; }
+  .top-bar { display: flex; justify-content: space-between; align-items: center; background: #f1f2f6; padding: 8px 12px; border-radius: 14px; font-size: 13px; font-weight: bold; margin-bottom: 14px; }
+  .badge { background: #ffeaa7; color: #d63031; padding: 4px 10px; border-radius: 10px; }
+  select { border: 1px solid #dfe6e9; border-radius: 8px; padding: 4px; font-weight: bold; color: #0984e3; background: #fff; }
+  h1 { text-align: center; color: #d63031; font-size: 22px; margin: 4px 0; }
+  .sub { text-align: center; font-size: 13px; color: #636e72; margin-bottom: 16px; }
+  .btn { width: 100%; border: none; padding: 15px 18px; border-radius: 18px; color: #fff; font-size: 17px; font-weight: bold; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 5px 12px rgba(0,0,0,0.1); }
+  .btn:active { transform: scale(0.96); }
+  .b1 { background: linear-gradient(90deg, #ff416c, #ff4b2b); }
+  .b2 { background: linear-gradient(90deg, #f7971e, #ffd200); color: #2d3436; }
+  .b3 { background: linear-gradient(90deg, #00b09b, #96c93d); }
+  .b4 { background: linear-gradient(90deg, #4776E6, #8E54E9); }
+  .b5 { background: linear-gradient(90deg, #ee0979, #ff6a00); }
+  .quiz { display: none; text-align: center; }
+  .q-box { background: #f8f9fa; border: 2px dashed #74b9ff; padding: 18px; border-radius: 18px; font-size: 19px; font-weight: bold; margin: 12px 0; min-height: 105px; display: flex; align-items: center; justify-content: center; white-space: pre-line; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .opt { background: #fff; border: 2px solid #dfe6e9; padding: 14px 8px; border-radius: 14px; font-size: 16px; font-weight: bold; color: #2d3436; }
+  .opt:active { background: #74b9ff; color: #fff; }
+  .fb { margin-top: 12px; font-size: 16px; font-weight: bold; min-height: 24px; }
+  .back { margin-top: 14px; background: #636e72; color: #fff; border: none; padding: 10px 18px; border-radius: 12px; font-weight: bold; }
+</style>
+</head>
+<body>
+<canvas id="fw"></canvas>
+<div class="app">
+  <div class="top-bar">
+    <span>⏱️ <span id="up">00:00</span></span>
+    <select id="loc" onchange="if(curM==='local')start('local')">
+      <option value="Duy Nghĩa">📍 Duy Nghĩa</option>
+      <option value="Đà Nẵng">📍 Đà Nẵng</option>
+      <option value="Hội An">📍 Hội An</option>
+      <option value="Cù Lao Chàm">📍 Cù Lao Chàm</option>
+    </select>
+    <span class="badge">⭐ <span id="st">0</span></span>
+  </div>
+
+  <div id="home">
+    <h1>🎒 GÓC HỌC TẬP LỚP 1 VIP</h1>
+    <div class="sub">Cùng Bố Phạm Duy Vinh nâng tầm trí tuệ mỗi ngày ✨</div>
+    <button class="btn b1" onclick="start('math')"><span>🧠 Toán Tư Duy Nâng Cao (15 câu)</span><span>➔</span></button>
+    <button class="btn b2" onclick="start('vn')"><span>🔤 Vua Chính Tả Tiếng Việt (12 câu)</span><span>➔</span></button>
+    <button class="btn b4" onclick="start('en')"><span>🇬🇧 Tiếng Anh Vui Nhộn (10 câu)</span><span>➔</span></button>
+    <button class="btn b3" onclick="start('local')"><span>🌍 Khám Phá Quê Hương (6 câu)</span><span>➔</span></button>
+    <button class="btn b5" onclick="start('life')"><span>🏆 Kỹ Năng & Tư Duy Phản Biện (7 câu)</span><span>➔</span></button>
+  </div>
+
+  <div id="quiz" class="quiz">
+    <div id="m-title" style="font-weight:bold; color:#0984e3; font-size:15px;"></div>
+    <div style="font-size:12px; color:#636e72; margin-top:4px;" id="progress"></div>
+    <div class="q-box" id="q-text"></div>
+    <div class="grid" id="ans"></div>
+    <div class="fb" id="fb"></div>
+    <button class="back" onclick="home()">🏠 Về Menu Chính</button>
+  </div>
+</div>
+
+<script>
+// Âm thanh tổng hợp Web Audio API (Không cần file MP3)
+const ctx = new (window.AudioContext || window.webkitAudioContext)();
+function playTone(type) {
+  if (ctx.state === 'suspended') ctx.resume();
+  const now = ctx.currentTime;
+  if (type === 'win') {
+    [523.25, 659.25, 783.99, 1046.50].forEach((f, i) => {
+      let o = ctx.createOscillator(), g = ctx.createGain();
+      o.type = 'triangle'; o.frequency.setValueAtTime(f, now + i * 0.09);
+      g.gain.setValueAtTime(0.2, now + i * 0.09);
+      g.gain.exponentialRampToValueAtTime(0.001, now + i * 0.09 + 0.3);
+      o.connect(g); g.connect(ctx.destination);
+      o.start(now + i * 0.09); o.stop(now + i * 0.09 + 0.3);
+    });
+  } else {
+    let o = ctx.createOscillator(), g = ctx.createGain();
+    o.type = 'sawtooth'; o.frequency.setValueAtTime(180, now);
+    o.frequency.linearRampToValueAtTime(120, now + 0.25);
+    g.gain.setValueAtTime(0.15, now); g.gain.exponentialRampToValueAtTime(0.001, now + 0.25);
+    o.connect(g); g.connect(ctx.destination);
+    o.start(now); o.stop(now + 0.25);
+  }
+}
+
+// Hiệu ứng Pháo Hoa
+const cv = document.getElementById('fw'), c = cv.getContext('2d');
+let particles = [];
+function resize() { cv.width = window.innerWidth; cv.height = window.innerHeight; }
+window.onresize = resize; resize();
+function boom() {
+  const colors = ['#ff4757','#ffa502','#2ed573','#1e90ff','#ff6b81','#eccc68'];
+  for (let k = 0; k < 3; k++) {
+    let x = Math.random() * cv.width * 0.8 + cv.width * 0.1;
+    let y = Math.random() * cv.height * 0.4 + cv.height * 0.1;
+    for (let i = 0; i < 35; i++) {
+      let ang = (Math.PI * 2 / 35) * i, spd = Math.random() * 5 + 2;
+      particles.push({ x, y, vx: Math.cos(ang)*spd, vy: Math.sin(ang)*spd, alpha: 1, col: colors[Math.floor(Math.random()*colors.length)] });
+    }
+  }
+}
+function loop() {
+  c.clearRect(0, 0, cv.width, cv.height);
+  particles.forEach((p, i) => {
+    p.x += p.vx; p.y += p.vy; p.vy += 0.08; p.alpha -= 0.02;
+    c.globalAlpha = Math.max(0, p.alpha); c.fillStyle = p.col;
+    c.beginPath(); c.arc(p.x, p.y, 4, 0, Math.PI*2); c.fill();
+    if (p.alpha <= 0) particles.splice(i, 1);
+  });
+  requestAnimationFrame(loop);
+}
+loop();
+
+// Uptime & Sao
+let sec = 0, stars = parseInt(localStorage.getItem('vinh_stars_v2') || '0');
+document.getElementById('st').innerText = stars;
+setInterval(() => {
+  sec++;
+  document.getElementById('up').innerText = String(Math.floor(sec/60)).padStart(2,'0') + ':' + String(sec%60).padStart(2,'0');
+}, 1000);
+
+// Ngân hàng 50 câu hỏi
+const db = {
+  math: [
+    { q: "Quy luật: 1 ➔ 3 ➔ 5 ➔ 7 ➔ ?", a: ["8", "9", "10", "11"], c: 1 },
+    { q: "Quy luật: 10 ➔ 8 ➔ 6 ➔ 4 ➔ ?", a: ["3", "1", "2", "0"], c: 2 },
+    { q: "Số lớn nhất có 1 chữ số là số nào?", a: ["10", "8", "9", "1"], c: 2 },
+    { q: "Số bé nhất có 2 chữ số là số nào?", a: ["11", "10", "20", "99"], c: 1 },
+    { q: "5 + ? = 9. Số cần điền là:", a: ["3", "4", "5", "6"], c: 1 },
+    { q: "10 - ? = 3. Số cần điền là:", a: ["6", "8", "7", "5"], c: 2 },
+    { q: "Lan có 4 cái kẹo, Bố cho thêm 5 cái. Lan có tất cả mấy cái?", a: ["8 cái", "9 cái", "10 cái", "7 cái"], c: 1 },
+    { q: "Trên cành có 6 con chim, 2 con bay đi. Còn lại mấy con?", a: ["4 con", "3 con", "8 con", "5 con"], c: 0 },
+    { q: "Hình vuông có mấy cạnh bằng nhau?", a: ["3 cạnh", "4 cạnh", "5 cạnh", "2 cạnh"], c: 1 },
+    { q: "Hình tam giác có mấy góc nhọn?", a: ["2 góc", "4 góc", "3 góc", "5 góc"], c: 2 },
+    { q: "Số liền trước của 15 là số nào?", a: ["16", "14", "13", "10"], c: 1 },
+    { q: "Số liền sau của 19 là số nào?", a: ["18", "21", "20", "10"], c: 2 },
+    { q: "2 + 3 + 4 = ?", a: ["8", "9", "10", "7"], c: 1 },
+    { q: "9 - 4 + 2 = ?", a: ["6", "5", "7", "8"], c: 2 },
+    { q: "Đố mẹo: 1 đàn vịt có 2 con đi trước 2 con, 2 con đi sau 2 con. Có mấy con vịt?", a: ["6 con", "4 con", "2 con", "8 con"], c: 1 }
+  ],
+  vn: [
+    { q: "Điền chữ đúng: Con ...à trống gáy ò ó o", a: ["gà", "ghà", "kà", "ngà"], c: 0 },
+    { q: "Điền chữ đúng: Cái ...ế gỗ của bé", a: ["gế", "ghế", "kế", "cế"], c: 1 },
+    { q: "Điền chữ đúng: Bắp ...ô ngọt lịm", a: ["ngô", "nghô", "gô", "cô"], c: 0 },
+    { q: "Điền chữ đúng: Lắng ...e cô giáo giảng", a: ["nge", "nghe", "ghe", "ke"], c: 1 },
+    { q: "Điền chữ đúng: Quyển ...ở mới", a: ["vở", "vỡ", "dở", "giở"], c: 0 },
+    { q: "Điền chữ đúng: Con ...á vàng bơi lội", a: ["ká", "cá", "quá", "gá"], c: 1 },
+    { q: "Điền chữ đúng: Cái ...éo cắt giấy", a: ["céo", "kéo", "ghéo", "quéo"], c: 1 },
+    { q: "Từ nào viết ĐÚNG chính tả?", a: ["kỉ luật", "cỉ luật", "ghỉ luật", "quỉ luật"], c: 0 },
+    { q: "Từ nào viết ĐÚNG chính tả?", a: ["con ngựa", "con nghựa", "con gựa", "con cựa"], c: 0 },
+    { q: "Trái nghĩa với từ 'Nóng' là gì?", a: ["Ấm", "Lạnh", "Mát", "Cao"], c: 1 },
+    { q: "Trái nghĩa với từ 'Cao' là gì?", a: ["Dài", "Thấp", "To", "Bé"], c: 1 },
+    { q: "Con vật nào biết bắt chuột giúp nhà nông?", a: ["Con chó", "Con mèo", "Con gà", "Con vịt"], c: 1 }
+  ],
+  en: [
+    { q: "Tiếng Anh: 'Con mèo' đọc là gì?", a: ["Dog", "Cat", "Bird", "Fish"], c: 1 },
+    { q: "Tiếng Anh: 'Con chó' đọc là gì?", a: ["Cat", "Pig", "Dog", "Duck"], c: 2 },
+    { q: "Tiếng Anh: 'Quả táo' là từ nào?", a: ["Banana", "Apple", "Orange", "Mango"], c: 1 },
+    { q: "Tiếng Anh: Số '5' là từ nào?", a: ["Four", "Five", "Six", "Ten"], c: 1 },
+    { q: "Tiếng Anh: Màu 'Đỏ' là từ nào?", a: ["Blue", "Green", "Red", "Yellow"], c: 2 },
+    { q: "Tiếng Anh: 'Xin chào' nói thế nào?", a: ["Goodbye", "Hello", "Sorry", "Thanks"], c: 1 },
+    { q: "Tiếng Anh: 'Cảm ơn' nói thế nào?", a: ["Hello", "Thank you", "Please", "Yes"], c: 1 },
+    { q: "Tiếng Anh: 'Bố' gọi là gì?", a: ["Mom", "Dad", "Sister", "Brother"], c: 1 },
+    { q: "Tiếng Anh: 'Mẹ' gọi là gì?", a: ["Dad", "Mom", "Baby", "Aunt"], c: 1 },
+    { q: "Tiếng Anh: 'Quyển sách' là từ nào?", a: ["Pen", "Bag", "Book", "Desk"], c: 2 }
+  ],
+  life: [
+    { q: "Nếu bị lạc ở siêu thị, bé nên làm gì?", a: ["Chạy đi tìm", "Đứng yên & nhờ bảo vệ", "Đi theo người lạ", "Khóc thật to"], c: 1 },
+    { q: "Khi thấy ổ điện bị hở dây, bé phải làm gì?", a: ["Cầm tay vào", "Tránh xa & báo người lớn", "Lấy que chọc", "Đổ nước vào"], c: 1 },
+    { q: "Trước khi ăn cơm, bé cần làm gì?", a: ["Rửa tay sạch sẽ", "Chơi đồ chơi", "Xem TV", "Chạy nhảy"], c: 0 },
+    { q: "Khi người lạ cho bánh kẹo ngoài cổng trường, bé làm gì?", a: ["Nhận ngay", "Từ chối & chạy vào trường", "Đi theo họ", "Mở ăn luôn"], c: 1 },
+    { q: "Đèn giao thông màu ĐỎ báo hiệu điều gì?", a: ["Được đi nhanh", "Dừng lại", "Đi chậm", "Rẽ trái"], c: 1 },
+    { q: "Sau khi chơi đồ chơi xong, bé nên làm gì?", a: ["Bỏ mặc đó", "Cất gọn vào giỏ", "Đá sang góc", "Nhờ mẹ dọn"], c: 1 },
+    { q: "Để bảo vệ mắt khi học bài, bé cần ngồi thế nào?", a: ["Cúi sát mặt bàn", "Ngồi thẳng lưng, đủ ánh sáng", "Nằm trên giường", "Tắt đèn học"], c: 1 }
+  ]
+};
+
+let list = [], idx = 0, curM = '';
+function getLocQ() {
+  const l = document.getElementById('loc').value;
+  return [
+    { q: `Bé đang khám phá địa danh nào trên bản đồ?`, a: [l, "Hà Nội", "Sa Pa", "Cần Thơ"], c: 0 },
+    { q: `Ở vùng sông biển ${l}, khi đi thuyền bé bắt buộc mặc gì?`, a: ["Áo phao", "Áo mưa", "Áo len", "Không cần"], c: 0 },
+    { q: `Để ${l} luôn xanh sạch đẹp, bé bỏ rác vào đâu?`, a: ["Xuống sông", "Vào thùng rác", "Ra bãi cát", "Gốc cây"], c: 1 },
+    { q: `Đặc sản nổi tiếng miền Trung gần ${l} là món gì?`, a: ["Mì Quảng", "Phở Hà Nội", "Bánh pía", "Cơm lam"], c: 0 },
+    { q: `Khi đi tắm biển ở ${l}, bé phải đi cùng ai?`, a: ["Đi một mình", "Đi cùng Bố Mẹ", "Đi với bạn", "Tự bơi ra xa"], c: 1 },
+    { q: `Người dân ${l} nổi tiếng với đức tính gì?`, a: ["Chăm chỉ, hiếu khách", "Lười biếng", "Nóng nảy", "Ích kỷ"], c: 0 }
+  ];
+}
+
+function start(m) {
+  curM = m; idx = 0;
+  const names = { math: "🧠 TOÁN TƯ DUY", vn: "🔤 VUA CHÍNH TẢ", en: "🇬🇧 TIẾNG ANH VUI", local: "🌍 KHÁM PHÁ QUÊ HƯƠNG", life: "🏆 KỸ NĂNG SỐNG" };
+  document.getElementById('m-title').innerText = names[m];
+  list = (m === 'local') ? getLocQ() : [...db[m]];
+  document.getElementById('home').style.display = 'none';
+  document.getElementById('quiz').style.display = 'block';
+  render();
+}
+
+function render() {
+  document.getElementById('fb').innerText = '';
+  if (idx >= list.length) {
+    boom(); playTone('win');
+    document.getElementById('progress').innerText = "HOÀN THÀNH 100%";
+    document.getElementById('q-text').innerText = "🎉 XUẤT SẮC! Bé đã chinh phục toàn bộ thử thách!";
+    document.getElementById('ans').innerHTML = '';
+    return;
+  }
+  document.getElementById('progress').innerText = `Câu ${idx + 1} / ${list.length}`;
+  const item = list[idx];
+  document.getElementById('q-text').innerText = item.q;
+  const box = document.getElementById('ans'); box.innerHTML = '';
+  item.a.forEach((t, i) => {
+    const b = document.createElement('button');
+    b.className = 'opt'; b.innerText = t;
+    b.onclick = () => check(i, item.c);
+    box.appendChild(b);
+  });
+}
+
+function check(i, cIdx) {
+  const fb = document.getElementById('fb');
+  if (i === cIdx) {
+    stars++; localStorage.setItem('vinh_stars_v2', stars);
+    document.getElementById('st').innerText = stars;
+    playTone('win'); boom();
+    fb.style.color = '#00b894'; fb.innerText = '🌟 ĐÚNG RỒI! +1 Sao & Pháo hoa chúc mừng!';
+    setTimeout(() => { idx++; render(); }, 1100);
+  } else {
+    playTone('lose');
+    fb.style.color = '#d63031'; fb.innerText = '🤔 Chưa chính xác rồi, bé thử lại nhé!';
+  }
+}
+
+function home() {
+  document.getElementById('quiz').style.display = 'none';
+  document.getElementById('home').style.display = 'block';
+}
+</script>
+</body>
+</html>
