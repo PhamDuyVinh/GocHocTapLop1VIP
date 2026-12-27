@@ -1,5 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
-<manifest xmlns:android="http://android.com">
+<manifest xmlns:android="http://android.com"
+    package="com.vinh.gochoctap"
+    android:versionCode="1"
+    android:versionName="2.0-VIP">
+    <uses-sdk android:minSdkVersion="24" android:targetSdkVersion="34" />
     <application
         android:label="Góc Học Tập Lớp 1 VIP"
         android:theme="@android:style/Theme.NoTitleBar.Fullscreen">
