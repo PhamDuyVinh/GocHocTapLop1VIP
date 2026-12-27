@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="vi">
 <head>
 <meta charset="UTF-8">
@@ -353,13 +353,13 @@ function check(i, cIdx) {
     stars++; localStorage.setItem('vinh_stars_v2', stars);
     document.getElementById('st').innerText = stars;
     playTone('win'); boom();
-    fb.style.color = '#00b894'; fb.innerText = '🌟 ĐÚNG RỒI! +1 Sao & Pháo hoa chúc mừng!';
-    speak("Đúng rồi! Tuyệt vời!");
+    fb.style.color = '#00b894'; fb.innerText = '🌟 GIỎI QUÁ TRỜI LUÔN! ĐÚNG RỒI CON ƠI! +1 Sao & Pháo hoa chúc mừng!';
+    speak("GIỎI QUÁ TRỜI LUÔN! ĐÚNG RỒI CON ƠI! Tuyệt vời!");
     setTimeout(() => { idx++; render(); }, 1200);
   } else {
     playTone('lose');
-    fb.style.color = '#d63031'; fb.innerText = '🤔 Chưa chính xác rồi, bé thử lại nhé!';
-    speak("Chưa chính xác rồi, bé thử lại nhé!");
+    fb.style.color = '#d63031'; fb.innerText = '🤔 Chưa trúng rồi, con chọn lại nghen!';
+    speak("Chưa trúng rồi, con chọn lại nghen!");
   }
 }
 
@@ -371,3 +371,4 @@ function home() {
 </script>
 </body>
 </html>
+

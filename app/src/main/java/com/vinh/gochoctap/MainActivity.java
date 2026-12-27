@@ -1,4 +1,4 @@
-package com.vinh.gochoctap;
+﻿package com.vinh.gochoctap;
 
 import android.app.Activity;
 import android.os.Bundle;
@@ -36,7 +36,7 @@ public class MainActivity extends Activity implements TextToSpeech.OnInitListene
         if (status == TextToSpeech.SUCCESS) {
             int result = tts.setLanguage(new Locale("vi", "VN"));
             if (result != TextToSpeech.LANG_MISSING_DATA && result != TextToSpeech.LANG_NOT_SUPPORTED) {
-                tts.setSpeechRate(0.85f);
+                tts.setSpeechRate(0.88f); tts.setPitch(1.08f); try { for (android.speech.tts.Voice v : tts.getVoices()) { if (v.getLocale().getLanguage().equals("vi") && (v.getName().contains("gft") || v.getName().contains("vie") || v.getName().contains("network"))) { tts.setVoice(v); break; } } } catch (Exception ignored) {}
             }
         }
     }
@@ -50,3 +50,4 @@ public class MainActivity extends Activity implements TextToSpeech.OnInitListene
         super.onDestroy();
     }
 }
+
