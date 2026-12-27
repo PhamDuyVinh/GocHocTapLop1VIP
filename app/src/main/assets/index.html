@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="vi">
 <head>
 <meta charset="UTF-8">
@@ -244,6 +244,7 @@ function home() {
   document.getElementById('home').style.display = 'block';
 }
 </script>
-</body>
+<script>let vipVoice=null;function loadVipVoice(){if(!('speechSynthesis' in window))return;const vs=speechSynthesis.getVoices().filter(v=>v.lang.toLowerCase().includes('vi'));vipVoice=vs.find(v=>v.name.toLowerCase().includes('natural')||v.name.toLowerCase().includes('network')||v.name.toLowerCase().includes('gft'))||vs[vs.length-1]||vs[0];}if('speechSynthesis' in window){loadVipVoice();speechSynthesis.onvoiceschanged=loadVipVoice;}function docTiengVietVIP(raw){if(!('speechSynthesis' in window)||!raw)return;let txt=raw.replace(/\+/g,' cộng ').replace(/-/g,' trừ ').replace(/x|\*/gi,' nhân ').replace(/:/g,' chia ').replace(/=/g,' bằng ').replace(/[^\p{L}\p{N}\s,\.!\?]/gu,' ').trim();if(!txt||txt.length>100)return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(txt);if(vipVoice)u.voice=vipVoice;u.lang='vi-VN';u.rate=0.85;u.pitch=1.05;speechSynthesis.speak(u);}document.addEventListener('click',function(e){const el=e.target.closest('button, .card, .item, [data-speak]')||e.target;const t=(el.getAttribute('data-speak')||el.innerText||el.textContent||'').trim();docTiengVietVIP(t);});</script>`r`n</body>
 </html>
-<script>document.addEventListener('click',function(e){var t=(e.target.innerText||e.target.textContent||'').trim();if(t.length>0&&t.length<80&&'speechSynthesis' in window){speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(t);u.lang='vi-VN';u.rate=0.85;speechSynthesis.speak(u);}});</script> 
+ 
+
