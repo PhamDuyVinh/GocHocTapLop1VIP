@@ -13,16 +13,37 @@ jobs:
         with:
           java-version: '17'
           distribution: 'temurin'
-      - name: Accept Preinstalled Android SDK Licenses
-        run: yes | $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager --licenses > /dev/null 2>&1 || true
-      - name: Setup Gradle
-        uses: gradle/actions/setup-gradle@v4
-        with:
-          gradle-version: '8.5'
-      - name: Build Debug APK
-        run: gradle assembleDebug --no-daemon --stacktrace
+      - name: Build & Sign APK Directly
+        run: |
+          BUILD_TOOLS=$(ls -d $ANDROID_HOME/build-tools/* | sort -V | tail -n 1)
+          PLATFORM=$(ls -d $ANDROID_HOME/platforms/* | sort -V | tail -n 1)
+          mkdir -p out/obj out/dex out/apk
+
+          $BUILD_TOOLS/aapt2 compile --dir app/src/main/res -o out/res.zip
+          $BUILD_TOOLS/aapt2 link -o out/unsigned.apk \
+            -I "$PLATFORM/android.jar" \
+            --manifest app/src/main/AndroidManifest.xml \
+            -A app/src/main/assets \
+            out/res.zip --java out/obj
+
+          javac -source 11 -target 11 -classpath "$PLATFORM/android.jar" \
+            -d out/obj app/src/main/java/com/vinh/gochoctap/MainActivity.java
+
+          $BUILD_TOOLS/d8 --lib "$PLATFORM/android.jar" --output out/dex \
+            $(find out/obj -name "*.class")
+
+          cp out/unsigned.apk out/aligned.apk
+          cd out/dex && zip -u ../aligned.apk classes.dex && cd ../..
+
+          $BUILD_TOOLS/zipalign -f 4 out/aligned.apk out/final.apk
+          keytool -genkeypair -v -keystore out/debug.keystore -storepass android \
+            -alias androiddebugkey -keypass android -keyalg RSA -keysize 2048 \
+            -validity 10000 -dname "CN=Android Debug,O=Android,C=US"
+          $BUILD_TOOLS/apksigner sign --ks out/debug.keystore \
+            --ks-pass pass:android --out out/GocHocTapLop1-VIP-Pro.apk out/final.apk
+
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
           name: GocHocTapLop1-VIP-Pro-APK
-          path: app/build/outputs/apk/debug/app-debug.apk
+          path: out/GocHocTapLop1-VIP-Pro.apk
