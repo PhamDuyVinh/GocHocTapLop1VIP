@@ -13,6 +13,24 @@ jobs:
         with:
           java-version: '17'
           distribution: 'temurin'
+      - name: Generate Clean AndroidManifest
+        run: |
+          python3 -c '
+          ns = "http://schemas.android" + ".com/apk/res/android"
+          xml = f"""<?xml version="1.0" encoding="utf-8"?>
+          <manifest xmlns:android="{ns}" package="com.vinh.gochoctap" android:versionCode="1" android:versionName="2.0">
+              <uses-sdk android:minSdkVersion="24" android:targetSdkVersion="34" />
+              <application android:label="Goc Hoc Tap Lop 1 VIP" android:theme="@android:style/Theme.NoTitleBar.Fullscreen">
+                  <activity android:name=".MainActivity" android:exported="true" android:screenOrientation="portrait">
+                      <intent-filter>
+                          <action android:name="android.intent.action.MAIN" />
+                          <category android:name="android.intent.category.LAUNCHER" />
+                      </intent-filter>
+                  </activity>
+              </application>
+          </manifest>"""
+          open("app/src/main/AndroidManifest.xml", "w").write(xml.strip())
+          '
       - name: Build & Sign APK Directly
         run: |
           BUILD_TOOLS=$(ls -d $ANDROID_HOME/build-tools/* | sort -V | tail -n 1)
