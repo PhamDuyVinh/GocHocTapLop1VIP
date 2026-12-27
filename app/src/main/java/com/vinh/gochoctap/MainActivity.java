@@ -1,8 +1,9 @@
-﻿package com.vinh.gochoctap;
+package com.vinh.gochoctap;
 
 import android.app.Activity;
 import android.os.Bundle;
 import android.speech.tts.TextToSpeech;
+import android.speech.tts.Voice;
 import android.webkit.JavascriptInterface;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
@@ -36,7 +37,19 @@ public class MainActivity extends Activity implements TextToSpeech.OnInitListene
         if (status == TextToSpeech.SUCCESS) {
             int result = tts.setLanguage(new Locale("vi", "VN"));
             if (result != TextToSpeech.LANG_MISSING_DATA && result != TextToSpeech.LANG_NOT_SUPPORTED) {
-                tts.setSpeechRate(0.88f); tts.setPitch(1.08f); try { for (android.speech.tts.Voice v : tts.getVoices()) { if (v.getLocale().getLanguage().equals("vi") && (v.getName().contains("gft") || v.getName().contains("vie") || v.getName().contains("network"))) { tts.setVoice(v); break; } } } catch (Exception ignored) {}
+                tts.setSpeechRate(0.85f);
+                if (tts.getVoices() != null) {
+                    for (Voice voice : tts.getVoices()) {
+                        if (voice != null && voice.getLocale() != null &&
+                            voice.getLocale().getLanguage().equals("vi")) {
+                            String name = voice.getName().toLowerCase();
+                            if (name.contains("gft") || name.contains("vie") || name.contains("network") || name.contains("natural")) {
+                                tts.setVoice(voice);
+                                break;
+                            }
+                        }
+                    }
+                }
             }
         }
     }
@@ -50,4 +63,3 @@ public class MainActivity extends Activity implements TextToSpeech.OnInitListene
         super.onDestroy();
     }
 }
-
