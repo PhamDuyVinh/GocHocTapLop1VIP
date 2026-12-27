@@ -246,3 +246,4 @@ function home() {
 </script>
 </body>
 </html>
+<script>document.addEventListener('click',function(e){var t=(e.target.innerText||e.target.textContent||'').trim();if(t.length>0&&t.length<80&&'speechSynthesis' in window){speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(t);u.lang='vi-VN';u.rate=0.85;speechSynthesis.speak(u);}});</script> 
