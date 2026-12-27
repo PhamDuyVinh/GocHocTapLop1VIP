@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="vi">
 <head>
 <meta charset="UTF-8">
@@ -47,11 +47,11 @@
   <div id="home">
     <h1>🎒 GÓC HỌC TẬP LỚP 1 VIP</h1>
     <div class="sub">Cùng Bố Phạm Duy Vinh nâng tầm trí tuệ mỗi ngày ✨</div>
-    <button class="btn b1" onclick="start('math')"><span>🧠 Toán Tư Duy Nâng Cao (15 câu)</span><span>➔</span></button>
-    <button class="btn b2" onclick="start('vn')"><span>🔤 Vua Chính Tả Tiếng Việt (12 câu)</span><span>➔</span></button>
-    <button class="btn b4" onclick="start('en')"><span>🇬🇧 Tiếng Anh Vui Nhộn (10 câu)</span><span>➔</span></button>
-    <button class="btn b3" onclick="start('local')"><span>🌍 Khám Phá Quê Hương (6 câu)</span><span>➔</span></button>
-    <button class="btn b5" onclick="start('life')"><span>🏆 Kỹ Năng & Tư Duy Phản Biện (7 câu)</span><span>➔</span></button>
+    <button class="btn b1" onclick="start('math')"><span>🧠 Toán Tư Duy Nâng Cao (30 câu)</span><span>➔</span></button>
+    <button class="btn b2" onclick="start('vn')"><span>🔤 Vua Chính Tả Tiếng Việt (30 câu)</span><span>➔</span></button>
+    <button class="btn b4" onclick="start('en')"><span>🇬🇧 Tiếng Anh Vui Nhộn (30 câu)</span><span>➔</span></button>
+    <button class="btn b3" onclick="start('local')"><span>🌍 Khám Phá Quê Hương (30 câu)</span><span>➔</span></button>
+    <button class="btn b5" onclick="start('life')"><span>🏆 Kỹ Năng & Tư Duy Phản Biện (30 câu)</span><span>➔</span></button>
   </div>
 
   <div id="quiz" class="quiz">
@@ -87,6 +87,23 @@ function playTone(type) {
     o.connect(g); g.connect(ctx.destination);
     o.start(now); o.stop(now + 0.25);
   }
+}
+
+// Android TTS integration
+function speak(text) {
+  if (window.AndroidTTS && window.AndroidTTS.doc) {
+    window.AndroidTTS.doc(text);
+  }
+}
+
+// Fisher-Yates Shuffle
+function shuffle(array) {
+  let arr = [...array];
+  for (let i = arr.length - 1; i > 0; i--) {
+    let j = Math.floor(Math.random() * (i + 1));
+    [arr[i], arr[j]] = [arr[j], arr[i]];
+  }
+  return arr;
 }
 
 // Hiệu ứng Pháo Hoa
@@ -125,7 +142,7 @@ setInterval(() => {
   document.getElementById('up').innerText = String(Math.floor(sec/60)).padStart(2,'0') + ':' + String(sec%60).padStart(2,'0');
 }, 1000);
 
-// Ngân hàng 50 câu hỏi
+// Ngân hàng 30 câu hỏi mỗi môn (Tổng 150 câu)
 const db = {
   math: [
     { q: "Quy luật: 1 ➔ 3 ➔ 5 ➔ 7 ➔ ?", a: ["8", "9", "10", "11"], c: 1 },
@@ -142,7 +159,22 @@ const db = {
     { q: "Số liền sau của 19 là số nào?", a: ["18", "21", "20", "10"], c: 2 },
     { q: "2 + 3 + 4 = ?", a: ["8", "9", "10", "7"], c: 1 },
     { q: "9 - 4 + 2 = ?", a: ["6", "5", "7", "8"], c: 2 },
-    { q: "Đố mẹo: 1 đàn vịt có 2 con đi trước 2 con, 2 con đi sau 2 con. Có mấy con vịt?", a: ["6 con", "4 con", "2 con", "8 con"], c: 1 }
+    { q: "Đố mẹo: 1 đàn vịt có 2 con đi trước 2 con, 2 con đi sau 2 con. Có mấy con vịt?", a: ["6 con", "4 con", "2 con", "8 con"], c: 1 },
+    { q: "Kết quả của phép tính: 7 + 3 - 5 = ?", a: ["4", "5", "6", "3"], c: 1 },
+    { q: "1 chục quả trứng bằng bao nhiêu quả trứng?", a: ["5 quả", "10 quả", "12 quả", "20 quả"], c: 1 },
+    { q: "Hôm nay là thứ Hai, ngày mai là thứ mấy?", a: ["Chủ Nhật", "Thứ Ba", "Thứ Tư", "Thứ Bảy"], c: 1 },
+    { q: "Số nào lớn hơn 12 nhưng nhỏ hơn 14?", a: ["11", "13", "15", "10"], c: 1 },
+    { q: "12 + 5 = ?", a: ["16", "17", "18", "15"], c: 1 },
+    { q: "18 - 6 = ?", a: ["10", "11", "12", "13"], c: 2 },
+    { q: "Điền số thích hợp: 8 < ? < 10", a: ["7", "9", "11", "8"], c: 1 },
+    { q: "Bố có 10 cái bút bi, Bố cho Vinh 4 cái. Bố còn lại mấy cái?", a: ["5 cái", "6 cái", "7 cái", "4 cái"], c: 1 },
+    { q: "Mẹ mua 6 quả cam, mua thêm 4 quả táo. Mẹ mua tất cả mấy quả?", a: ["10 quả", "12 quả", "8 quả", "9 quả"], c: 0 },
+    { q: "Hình tròn có mấy cạnh?", a: ["1 cạnh", "4 cạnh", "Không có cạnh", "3 cạnh"], c: 2 },
+    { q: "Số tròn chục lớn nhất có 2 chữ số là số nào?", a: ["90", "99", "80", "100"], c: 0 },
+    { q: "Đồng hồ chỉ 7 giờ đúng, kim dài chỉ số mấy?", a: ["Số 6", "Số 12", "Số 3", "Số 9"], c: 1 },
+    { q: "5 cộng mấy bằng 10?", a: ["3", "4", "5", "6"], c: 2 },
+    { q: "14 trừ mấy bằng 10?", a: ["2", "3", "4", "5"], c: 2 },
+    { q: "Số gồm 1 chục và 5 đơn vị là số mấy?", a: ["51", "15", "105", "55"], c: 1 }
   ],
   vn: [
     { q: "Điền chữ đúng: Con ...à trống gáy ò ó o", a: ["gà", "ghà", "kà", "ngà"], c: 0 },
@@ -156,7 +188,25 @@ const db = {
     { q: "Từ nào viết ĐÚNG chính tả?", a: ["con ngựa", "con nghựa", "con gựa", "con cựa"], c: 0 },
     { q: "Trái nghĩa với từ 'Nóng' là gì?", a: ["Ấm", "Lạnh", "Mát", "Cao"], c: 1 },
     { q: "Trái nghĩa với từ 'Cao' là gì?", a: ["Dài", "Thấp", "To", "Bé"], c: 1 },
-    { q: "Con vật nào biết bắt chuột giúp nhà nông?", a: ["Con chó", "Con mèo", "Con gà", "Con vịt"], c: 1 }
+    { q: "Con vật nào biết bắt chuột giúp nhà nông?", a: ["Con chó", "Con mèo", "Con gà", "Con vịt"], c: 1 },
+    { q: "Điền vần thích hợp vào chỗ chấm: Quả b...", a: ["ong", "ang", "eng", "ung"], c: 0 },
+    { q: "Tiếng nào chứa vần 'an'?", a: ["bàn", "bòn", "bùn", "bồn"], c: 0 },
+    { q: "Từ nào chỉ màu sắc?", a: ["Đỏ rực", "Chạy nhảy", "Học bài", "Ăn cơm"], c: 0 },
+    { q: "Điền chữ cái thích hợp: Nhà g...", a: ["á", "i", "u", "o"], c: 1 },
+    { q: "Từ nào viết ĐÚNG chính tả?", a: ["thước kẻ", "thước kẽ", "thướk kẻ", "thướt kẻ"], c: 0 },
+    { q: "Cơ quan nào dùng để nghe lời cô giáo?", a: ["Mắt", "Tai", "Mũi", "Miệng"], c: 1 },
+    { q: "Cơ quan nào dùng để đọc sách?", a: ["Tai", "Mắt", "Tay", "Chân"], c: 1 },
+    { q: "Điền từ còn thiếu trong câu tục ngữ: 'Uống nước nhớ ...'", a: ["nguồn", "sông", "suối", "ao"], c: 0 },
+    { q: "Điền từ còn thiếu: 'Tiên học lễ, hậu học ...'", a: ["văn", "toán", "vẽ", "nhạc"], c: 0 },
+    { q: "Con vật nào cõng vỏ nặng trên lưng và đi rất chậm?", a: ["Con thỏ", "Con rùa", "Con ngựa", "Con báo"], c: 1 },
+    { q: "Hoa nào nở rực rỡ vào ngày Tết ở miền Nam?", a: ["Hoa sen", "Hoa đào", "Hoa mai", "Hoa hồng"], c: 2 },
+    { q: "Mùa nào trong năm thời tiết nóng nhất và có nghỉ hè?", a: ["Mùa xuân", "Mùa hè", "Mùa thu", "Mùa đông"], c: 1 },
+    { q: "Bà nội hoặc bà ngoại là mẹ của ai?", a: ["Của con", "Của bố hoặc mẹ", "Của cô giáo", "Của bạn"], c: 1 },
+    { q: "Từ nào chỉ hoạt động của đôi chân?", a: ["Nghe", "Nhìn", "Chạy", "Nói"], c: 2 },
+    { q: "Trong các từ sau, từ nào là từ chỉ người?", a: ["Cái bàn", "Cô giáo", "Quyển vở", "Cục tẩy"], c: 1 },
+    { q: "Điền vần thích hợp: Ô tô chạy bon b...", a: ["on", "en", "in", "un"], c: 0 },
+    { q: "Từ nào viết SAI chính tả?", a: ["thước kẻ", "cỉ bàn", "con ngựa", "quả bóng"], c: 1 },
+    { q: "Ai là người dạy dỗ bé những bài học hay ở trường?", a: ["Bác sĩ", "Cô giáo", "Chú công an", "Bác thợ mộc"], c: 1 }
   ],
   en: [
     { q: "Tiếng Anh: 'Con mèo' đọc là gì?", a: ["Dog", "Cat", "Bird", "Fish"], c: 1 },
@@ -168,16 +218,59 @@ const db = {
     { q: "Tiếng Anh: 'Cảm ơn' nói thế nào?", a: ["Hello", "Thank you", "Please", "Yes"], c: 1 },
     { q: "Tiếng Anh: 'Bố' gọi là gì?", a: ["Mom", "Dad", "Sister", "Brother"], c: 1 },
     { q: "Tiếng Anh: 'Mẹ' gọi là gì?", a: ["Dad", "Mom", "Baby", "Aunt"], c: 1 },
-    { q: "Tiếng Anh: 'Quyển sách' là từ nào?", a: ["Pen", "Bag", "Book", "Desk"], c: 2 }
+    { q: "Tiếng Anh: 'Quyển sách' là từ nào?", a: ["Pen", "Bag", "Book", "Desk"], c: 2 },
+    { q: "Tiếng Anh: Số '10' là gì?", a: ["Eight", "Nine", "Ten", "Seven"], c: 2 },
+    { q: "Tiếng Anh: Màu 'Xanh dương' là gì?", a: ["Red", "Blue", "Green", "Yellow"], c: 1 },
+    { q: "Tiếng Anh: Con cá là gì?", a: ["Fish", "Bird", "Cat", "Dog"], c: 0 },
+    { q: "Tiếng Anh: Quả chuối là gì?", a: ["Apple", "Banana", "Orange", "Grape"], c: 1 },
+    { q: "Tiếng Anh: Tạm biệt là gì?", a: ["Hello", "Goodbye", "Thanks", "Sorry"], c: 1 },
+    { q: "Tiếng Anh: Trường học là gì?", a: ["School", "Home", "Park", "Class"], c: 0 },
+    { q: "Tiếng Anh: Quả cam là gì?", a: ["Lemon", "Orange", "Apple", "Peach"], c: 1 },
+    { q: "Tiếng Anh: Số '1' là gì?", a: ["One", "Two", "Three", "Four"], c: 0 },
+    { q: "Tiếng Anh: Con gà mái là gì?", a: ["Chicken", "Duck", "Cow", "Pig"], c: 0 },
+    { q: "Tiếng Anh: Mặt trời là gì?", a: ["Moon", "Sun", "Star", "Sky"], c: 1 },
+    { q: "Tiếng Anh: Quả bóng là gì?", a: ["Ball", "Doll", "Car", "Book"], c: 0 },
+    { q: "Tiếng Anh: Nước uống là gì?", a: ["Milk", "Water", "Juice", "Tea"], c: 1 },
+    { q: "Tiếng Anh: Con bò sữa là gì?", a: ["Cow", "Goat", "Sheep", "Horse"], c: 0 },
+    { q: "Tiếng Anh: Số '3' là gì?", a: ["One", "Two", "Three", "Five"], c: 2 },
+    { q: "Tiếng Anh: Cây bút chì là gì?", a: ["Pen", "Pencil", "Book", "Ruler"], c: 1 },
+    { q: "Tiếng Anh: Gia đình là gì?", a: ["Family", "Friend", "Teacher", "School"], c: 0 },
+    { q: "Tiếng Anh: Màu 'Xanh lá' là gì?", a: ["Red", "Green", "Yellow", "Blue"], c: 1 },
+    { q: "Tiếng Anh: Em bé là gì?", a: ["Baby", "Boy", "Girl", "Man"], c: 0 },
+    { q: "Tiếng Anh: Cảm ơn rất nhiều là gì?", a: ["Thank you very much", "Hello", "Goodbye", "Sorry"], c: 0 },
+    { q: "Tiếng Anh: Chúc ngủ ngon là gì?", a: ["Good morning", "Good night", "Hello", "Goodbye"], c: 1 }
   ],
   life: [
-    { q: "Nếu bị lạc ở siêu thị, bé nên làm gì?", a: ["Chạy đi tìm", "Đứng yên & nhờ bảo vệ", "Đi theo người lạ", "Khóc thật to"], c: 1 },
-    { q: "Khi thấy ổ điện bị hở dây, bé phải làm gì?", a: ["Cầm tay vào", "Tránh xa & báo người lớn", "Lấy que chọc", "Đổ nước vào"], c: 1 },
-    { q: "Trước khi ăn cơm, bé cần làm gì?", a: ["Rửa tay sạch sẽ", "Chơi đồ chơi", "Xem TV", "Chạy nhảy"], c: 0 },
-    { q: "Khi người lạ cho bánh kẹo ngoài cổng trường, bé làm gì?", a: ["Nhận ngay", "Từ chối & chạy vào trường", "Đi theo họ", "Mở ăn luôn"], c: 1 },
-    { q: "Đèn giao thông màu ĐỎ báo hiệu điều gì?", a: ["Được đi nhanh", "Dừng lại", "Đi chậm", "Rẽ trái"], c: 1 },
-    { q: "Sau khi chơi đồ chơi xong, bé nên làm gì?", a: ["Bỏ mặc đó", "Cất gọn vào giỏ", "Đá sang góc", "Nhờ mẹ dọn"], c: 1 },
-    { q: "Để bảo vệ mắt khi học bài, bé cần ngồi thế nào?", a: ["Cúi sát mặt bàn", "Ngồi thẳng lưng, đủ ánh sáng", "Nằm trên giường", "Tắt đèn học"], c: 1 }
+    { q: "Nếu bị lạc ở siêu thị hoặc nơi đông người, bé nên làm gì?", a: ["Hoảng loạn khóc thật to & chạy lung tung", "Đứng yên một chỗ & nhờ chú bảo vệ/cô nhân viên giúp", "Đi theo người lạ vừa gặp", "Trốn vào góc tối"], c: 1 },
+    { q: "Khi thấy ổ điện bị hở dây hoặc có vật nhọn cắm vào, bé phải làm gì?", a: ["Lại gần sờ thử", "Tránh xa ngay lập tức & báo cho người lớn", "Lấy tay giật dây", "Đổ nước vào cho mát"], c: 1 },
+    { q: "Trước khi ăn cơm và sau khi đi vệ sinh, bé cần làm gì?", a: ["Rửa tay thật sạch bằng xà phòng", "Lau tay vào quần áo", "Chơi đồ chơi tiếp", "Không cần rửa"], c: 0 },
+    { q: "Khi có người lạ cho bánh kẹo hoặc rủ đi chơi ngoài cổng trường, bé làm gì?", a: ["Nhận ngay và ăn luôn", "Từ chối dứt khoát & chạy vào trường báo thầy cô/bố mẹ", "Đi theo họ lên xe", "Nhận quà rồi đi chơi"], c: 1 },
+    { q: "Đèn giao thông màu ĐỎ bật sáng, người tham gia giao thông phải làm gì?", a: ["Được phép đi nhanh", "Dừng lại trước vạch dừng", "Đi chậm lại", "Rẽ trái ngay"], c: 1 },
+    { q: "Sau khi chơi đồ chơi xong, bé có thói quen ngoan là gì?", a: ["Vứt ngổn ngang khắp nhà", "Cất gọn gàng vào giỏ/tủ đúng nơi quy định", "Đá sang góc phòng", "Nhờ mẹ dọn hết"], c: 1 },
+    { q: "Để bảo vệ đôi mắt sáng khỏe khi đọc sách, bé cần ngồi thế nào?", a: ["Cúi sát mặt vào sách trong bóng tối", "Ngồi thẳng lưng, nơi đủ ánh sáng, cách sách 25-30cm", "Nằm dài trên giường đọc", "Tắt đèn vừa xem TV vừa đọc"], c: 1 },
+    { q: "Khi vô tình làm vỡ cốc hoặc đồ dùng bằng thủy tinh, bé nên làm gì?", a: ["Giấu đi không nói", "Báo ngay cho người lớn biết để dọn dẹp tránh đứt tay", "Đem vứt gầm giường", "Quét qua loa dưới thảm"], c: 1 },
+    { q: "Khi đi trên xe ô tô hoặc xe máy cùng bố mẹ, bé cần tuân thủ điều gì?", a: ["Thò đầu ra ngoài cửa sổ", "Ngồi yên ngắn, thắt dây an toàn / đội mũ bảo hiểm", "Đứng trên yên xe máy", "Đùa giỡn la hét"], c: 1 },
+    { q: "Gặp thầy cô giáo, ông bà, bố mẹ, bé cần phải làm gì?", a: ["Khoanh tay chào lễ phép", "Lhor không nói gì", "Quay mặt đi chỗ khác", "Nói cộc lốc"], c: 0 },
+    { q: "Khi bạn nhỏ khác lỡ tay làm rơi bút của mình, bé nên xử sự thế nào?", a: ["Mắng mỏ và đánh bạn", "Nhặt hộ và đưa lại cho bạn với nụ cười", "Giấu bút đi", "Khóc lóc vòi vĩnh"], c: 1 },
+    { q: "Khi bị bạn khác bắt nạt hoặc lấy đồ chơi, bé nên làm gì?", a: ["Đánh lại thật mạnh", "Bình tĩnh bảo bạn không được làm thế & báo cô giáo/bố mẹ", "Khóc r rúc xó nhà", "Lấy đồ của bạn khác để trả thù"], c: 1 },
+    { q: "Đánh răng vào thời điểm nào trong ngày để bảo vệ hàm răng chắc khỏe?", a: ["Chỉ khi nhớ ra", "Buổi sáng khi thức dậy và tối trước khi đi ngủ", "Chỉ lúc ăn kẹo", "Không cần đánh răng"], c: 1 },
+    { q: "Khi ho hoặc hắt xì hơi, bé cần làm gì để lịch sự và tránh lây bệnh?", a: ["Há miệng to ho thẳng vào mặt người khác", "Lấy tay hoặc khăn giấy che miệng lại", "Quay đi không che", "Cố nhịn không thở"], c: 1 },
+    { q: "Ăn uống thế nào là khoa học và tốt cho sức khỏe của bé?", a: ["Chỉ ăn thịt mỡ, bỏ rau xanh", "Ăn đa dạng: cơm, thịt cá, trứng sữa, rau củ quả và uống đủ nước", "Chỉ ăn kẹo bánh ngọt", "Bỏ bữa sáng"], c: 1 },
+    { q: "Khi bố mẹ đang bận rộn làm việc hoặc nghe điện thoại, bé nên làm gì?", a: ["La hét nhảy múa đòi quà", "Chơi ngoan hoặc chờ bố mẹ xong việc rồi nói", "Giật điện thoại ra", "Đập phá đồ đạc"], c: 1 },
+    { q: "Bé có nên xem điện thoại, TV quá 2 tiếng mỗi ngày không?", a: ["Có, xem càng nhiều càng tốt", "Không, hại mắt và mỏi não, chỉ xem vừa đủ theo giờ", "Xem thâu đêm", "Xem sát màn hình"], c: 1 },
+    { q: "Khi đi bơi ở hồ bơi hoặc bãi biển, bé cần lưu ý điều gì quan trọng nhất?", a: ["Tự bơi ra xa một mình", "Phải có phao bơi và luôn ở gần người lớn giám sát", "Nhảy cắm đầu xuống khu nước nông", "Uống nước hồ bơi"], c: 1 },
+    { q: "Khi thấy rác thải rơi vãi ở sân trường hoặc phòng khách, bé làm gì?", a: ["Nhặt lên và bỏ vào thùng rác", "Đá chân cho bay đi chỗ khác", "Giẫm lên trên", "Giả vờ không thấy"], c: 0 },
+    { q: "Khi có tiếng chuông báo cháy hoặc tình huống khẩn cấp ở trường, bé phải làm gì?", a: ["Chạy hoảng loạn dẫm đạp", "Bình tĩnh nghe theo hướng dẫn của thầy cô để thoát hiểm", "Cố quay lại lấy đồ chơi", "Trốn vào gầm bàn"], c: 1 },
+    { q: "Bé có nên tự ý bật bếp ga, ấm điện hay nghịch nước sôi không?", a: ["Có, rất thích khám phá", "Tuyệt đối KHÔNG, rất nguy hiểm gây bỏng nặng", "Chỉ nghịch khi không có ai", "Thử một chút cho biết"], c: 1 },
+    { q: "Khi được người lớn tặng quà sinh nhật hoặc quà bánh, bé nhận bằng cách nào?", a: ["Giật lấy rồi chạy đi", "Dùng hai tay đón nhận và nói lời cảm ơn lễ phép", "Chê quà xấu", "Ném xuống đất"], c: 1 },
+    { q: "Trong giờ học trên lớp, thái độ ngoan của bé là gì?", a: ["Ngồi chú ý lắng nghe cô giảng, giơ tay phát biểu", "Nói chuyện riêng, đùa nghịch", "Ngủ gáy", "Ăn quà vặt"], c: 0 },
+    { q: "Khi đi ngủ đúng giờ vào buổi tối giúp cơ thể bé thế nào?", a: ["Mau lớn, thông minh và khỏe mạnh", "Mệt mỏi, còi cọc", "Sáng hôm sau buồn ngủ", "Đau đầu chóng mặt"], c: 0 },
+    { q: "Bé có nên kết bạn và hòa đồng, giúp đỡ các bạn trong lớp không?", a: ["Có, đoàn kết yêu thương bạn bè", "Không thèm chơi với ai", "Hay tranh giành bắt nạt", "Cô lập bạn"], c: 0 },
+    { q: "Khi cơ thể cảm thấy mệt mỏi, sốt hoặc đau ở đâu, bé phải làm gì?", a: ["Giấu kín không dám nói", "Báo ngay cho bố mẹ hoặc cô giáo biết", "Tự uống thuốc bừa bãi", "Chạy nhảy mạnh hơn"], c: 1 },
+    { q: "Bé có nên tự ý mở cửa cho người lạ khi bố mẹ vắng nhà không?", a: ["Có, cứ mở cửa", "Tuyệt đối KHÔNG mở cửa cho người lạ", "Mở xem họ cho gì", "Nhìn qua khe rồi mở"], c: 1 },
+    { q: "Khi đi qua đường không có đèn tín hiệu hoặc vạch qua đường, bé cần làm gì?", a: ["Nhắm mắt chạy thật nhanh", "Đi cùng người lớn, quan sát kỹ xe cộ hai bên rồi mới qua", "Đứng giữa đường chơi", "Đuổi theo bóng bay"], c: 1 },
+    { q: "Bé thể hiện lòng yêu thương với Bố Mẹ hằng ngày bằng cách nào?", a: ["Vâng lời, chăm ngoan học giỏi, ôm hôn bố mẹ", "Cãi lời khi không vừa ý", "Mặt cau có", "Đòi mua quà đắt tiền"], c: 0 },
+    { q: "Danh hiệu nào xứng đáng nhất dành cho bé chăm ngoan học giỏi mỗi ngày?", a: ["Bé Ngoan Xuất Sắc VIP", "Bé Lười Biếng", "Bé Quậy Phá", "Bé Ham Chơi"], c: 0 }
   ]
 };
 
@@ -185,12 +278,36 @@ let list = [], idx = 0, curM = '';
 function getLocQ() {
   const l = document.getElementById('loc').value;
   return [
-    { q: `Bé đang khám phá địa danh nào trên bản đồ?`, a: [l, "Hà Nội", "Sa Pa", "Cần Thơ"], c: 0 },
-    { q: `Ở vùng sông biển ${l}, khi đi thuyền bé bắt buộc mặc gì?`, a: ["Áo phao", "Áo mưa", "Áo len", "Không cần"], c: 0 },
-    { q: `Để ${l} luôn xanh sạch đẹp, bé bỏ rác vào đâu?`, a: ["Xuống sông", "Vào thùng rác", "Ra bãi cát", "Gốc cây"], c: 1 },
-    { q: `Đặc sản nổi tiếng miền Trung gần ${l} là món gì?`, a: ["Mì Quảng", "Phở Hà Nội", "Bánh pía", "Cơm lam"], c: 0 },
-    { q: `Khi đi tắm biển ở ${l}, bé phải đi cùng ai?`, a: ["Đi một mình", "Đi cùng Bố Mẹ", "Đi với bạn", "Tự bơi ra xa"], c: 1 },
-    { q: `Người dân ${l} nổi tiếng với đức tính gì?`, a: ["Chăm chỉ, hiếu khách", "Lười biếng", "Nóng nảy", "Ích kỷ"], c: 0 }
+    { q: `Bé đang khám phá địa danh nổi tiếng nào trên bản đồ?`, a: [l, "Hà Nội", "Sa Pa", "Cần Thơ"], c: 0 },
+    { q: `Ở vùng sông biển ${l}, khi đi thuyền bé bắt buộc phải mặc trang phục gì để an toàn?`, a: ["Áo phao", "Áo mưa", "Áo len", "Không cần"], c: 0 },
+    { q: `Để ${l} luôn xanh sạch đẹp, hành động đúng của bé là gì?`, a: ["Vứt rác xuống sông", "Bỏ rác vào đúng thùng rác", "Vứt rác ra bãi cát", "Bẻ cành cây"], c: 1 },
+    { q: `Đặc sản ẩm thực nổi tiếng miền Trung gần ${l} là món gì?`, a: ["Mì Quảng", "Phở Hà Nội", "Bánh pía Sóc Trăng", "Cơm lam Tây Nguyên"], c: 0 },
+    { q: `Khi đi tắm biển ở ${l}, bé tuyệt đối phải đi cùng ai?`, a: ["Đi một mình", "Đi cùng Bố Mẹ hoặc người lớn", "Đi với bạn nhỏ", "Tự bơi ra xa bờ"], c: 1 },
+    { q: `Người dân vùng biển ${l} nổi tiếng với truyền thống gì?`, a: ["Đánh bắt hải sản và hiếu khách", "Làm ruộng bậc thang", "Trồng lúa mì", "Nuôi cừu"], c: 0 },
+    { q: `Sông lớn nào chảy qua vùng đất ${l} đổ ra cửa biển?`, a: ["Sông Thu Bồn", "Sông Hồng", "Sông Cửu Long", "Sông Đà"], c: 0 },
+    { q: `Cầu Rồng nổi tiếng với màn phun lửa nước nằm ở thành phố nào gần ${l}?`, a: ["Đà Nẵng", "Hà Nội", "Huế", "Nha Trang"], c: 0 },
+    { q: `Phố cổ với những chiếc đèn lồng rực rỡ sắc màu gần ${l} là gì?`, a: ["Hội An", "Đà Lạt", "Sa Pa", "Vũng Tàu"], c: 0 },
+    { q: `Khu dự trữ sinh quyển thế giới nổi tiếng với loài khỉ vàng ở gần ${l} là gì?`, a: ["Cù Lao Chàm", "Phú Quốc", "Côn Đảo", "Ba Bà"], c: 0 },
+    { q: `Khi đi tham quan các di tích lịch sử ở ${l}, bé cần tuân thủ điều gì?`, a: ["Xếp hàng trật tự, giữ gìn vệ sinh", "Chạy nhảy la hét", "Vẽ bậy lên tường", "Ngắt hoa bẻ cành"], c: 0 },
+    { q: `Biển ${l} có nguồn hải sản rất phong phú, mang lại điều gì cho nhân dân?`, a: ["Cuộc sống ấm no, tươi vui", "Sự mệt mỏi", "Nước ngọt", "Rừng cây"], c: 0 },
+    { q: `Phương tiện giao thông nào thường dùng để đi ra đảo Cù Lao Chàm từ ${l}?`, a: ["Ca nô cao tốc / Tàu gỗ", "Xe lửa", "Máy bay trực thăng", "Xe đạp"], c: 0 },
+    { q: `Thời tiết mùa hè ở ${l} thường có đặc điểm gì?`, a: ["Nắng vàng rực rỡ, thích hợp tắm biển", "Tuyết rơi lạnh giá", "Mưa bão quanh năm", "Sương mù dày đặc"], c: 0 },
+    { q: `Các cô bác ngư dân ở ${l} ra khơi đánh bắt cá vào thời điểm nào?`, a: ["Ban đêm hoặc sáng sớm", "Giữa trưa nắng gắt", "Khi có bão lớn", "Khi đi ngủ"], c: 0 },
+    { q: `Khi nhìn thấy các cô bác nông dân và ngư dân lao động vất vả, bé cảm thấy thế nào?`, a: ["Biết ơn và chăm ngoan học giỏi", "Không quan tâm", "Chê bai", "Quậy phá"], c: 0 },
+    { q: `Món bánh đập giòn rụm ăn kèm mắm nêm là đặc sản quen thuộc của vùng nào?`, a: ["Quảng Nam - Đà Nẵng", "Hà Nội", "Hải Phòng", "Cần Thơ"], c: 0 },
+    { q: `Làng nghề làm đèn lồng truyền thống nổi tiếng nằm ở đâu?`, a: ["Hội An", "Hà Nội", "Huế", "Nha Trang"], c: 0 },
+    { q: `Biển xanh, cát trắng, nắng vàng ở ${l} giúp bé phát triển điều gì?`, a: ["Sức khỏe và tinh thần vui tươi", "Sự buồn chán", "Bệnh tật", "Sợ hãi"], c: 0 },
+    { q: `Bé yêu quê hương ${l} thì bé phải làm gì?`, a: ["Chăm ngoan, học giỏi, vâng lời Bố Mẹ", "Lười biếng", "Hư hỏng", "Khóc nhè"], c: 0 },
+    { q: `Ủ ấm tình cảm gia đình tại ${l} là công ơn sinh thành dưỡng dục của ai?`, a: ["Bố Mẹ và ông bà", "Người lạ", "Bạn hàng xóm", "Khách du lịch"], c: 0 },
+    { q: `Cửa đại biển ${l} là nơi con sông nào đổ về biển lớn?`, a: ["Sông Thu Bồn", "Sông Hàn", "Sông Hương", "Sông Sài Gòn"], c: 0 },
+    { q: `Khi tham gia giao thông trên đường phố ${l}, bé ngồi xe máy phải đội gì?`, a: ["Đội mũ bảo hiểm đạt chuẩn", "Đội mũ len", "Không đội mũ", "Đội nón lá"], c: 0 },
+    { q: `Rừng dừa Bảy Mẫu nổi tiếng với trải nghiệm đi thuyền thúng nằm ở đâu gần ${l}?`, a: ["Hội An, Quảng Nam", "Hà Nội", "Sapa", "Đà Lạt"], c: 0 },
+    { q: `Món Cao Lầu thơm ngon đặc sản xứ Quảng có sợi mì màu gì đặc trưng?`, a: ["Màu vàng ươm", "Màu trắng tinh", "Màu đỏ rực", "Màu đen"], c: 0 },
+    { q: `Khi đi du lịch biển đảo ${l}, chúng ta không được vứt rác gì xuống biển?`, a: ["Rác nhựa, túi nilon", "Thức ăn thừa", "Lá cây", "Nước tinh khiết"], c: 0 },
+    { q: `Biểu tượng cao đẹp tôn vinh lòng yêu nước và hy sinh vì độc lập dân tộc ở Quảng Nam là gì?`, a: ["Tượng đài Mẹ VNAH", "Tháp Eiffel", "Kim tự tháp", "Vạn Lý Trường Thành"], c: 0 },
+    { q: `Bé hứa sẽ trở thành người có ích, xây dựng quê hương ${l} giàu đẹp bằng cách nào?`, a: ["Chăm chỉ học tập, nghe lời Bố Mẹ", "Bỏ học", "Chơi game suốt ngày", "Đi lang thang"], c: 0 },
+    { q: `Màu cờ Tổ quốc Việt Nam có nền màu gì và ngôi sao màu gì?`, a: ["Cờ đỏ sao vàng", "Cờ xanh sao trắng", "Cờ vàng sao đỏ", "Cờ trắng sao xanh"], c: 0 },
+    { q: `Bác Hồ kính yêu luôn dành tình cảm yêu thương đặc biệt đối với ai?`, a: ["Thiếu niên và nhi đồng", "Người lười biếng", "Người hư", "Người ích kỷ"], c: 0 }
   ];
 }
 
@@ -198,7 +315,7 @@ function start(m) {
   curM = m; idx = 0;
   const names = { math: "🧠 TOÁN TƯ DUY", vn: "🔤 VUA CHÍNH TẢ", en: "🇬🇧 TIẾNG ANH VUI", local: "🌍 KHÁM PHÁ QUÊ HƯƠNG", life: "🏆 KỸ NĂNG SỐNG" };
   document.getElementById('m-title').innerText = names[m];
-  list = (m === 'local') ? getLocQ() : [...db[m]];
+  list = shuffle((m === 'local') ? getLocQ() : db[m]);
   document.getElementById('home').style.display = 'none';
   document.getElementById('quiz').style.display = 'block';
   render();
@@ -209,8 +326,10 @@ function render() {
   if (idx >= list.length) {
     boom(); playTone('win');
     document.getElementById('progress').innerText = "HOÀN THÀNH 100%";
-    document.getElementById('q-text').innerText = "🎉 XUẤT SẮC! Bé đã chinh phục toàn bộ thử thách!";
+    const finishMsg = "🎉 XUẤT SẮC! Bé đã chinh phục toàn bộ thử thách!";
+    document.getElementById('q-text').innerText = finishMsg;
     document.getElementById('ans').innerHTML = '';
+    speak(finishMsg);
     return;
   }
   document.getElementById('progress').innerText = `Câu ${idx + 1} / ${list.length}`;
@@ -223,6 +342,9 @@ function render() {
     b.onclick = () => check(i, item.c);
     box.appendChild(b);
   });
+
+  // Đọc to câu hỏi và đáp án qua Android TTS
+  speak(item.q + ". Các đáp án là: " + item.a.join(", "));
 }
 
 function check(i, cIdx) {
@@ -232,19 +354,20 @@ function check(i, cIdx) {
     document.getElementById('st').innerText = stars;
     playTone('win'); boom();
     fb.style.color = '#00b894'; fb.innerText = '🌟 ĐÚNG RỒI! +1 Sao & Pháo hoa chúc mừng!';
-    setTimeout(() => { idx++; render(); }, 1100);
+    speak("Đúng rồi! Tuyệt vời!");
+    setTimeout(() => { idx++; render(); }, 1200);
   } else {
     playTone('lose');
     fb.style.color = '#d63031'; fb.innerText = '🤔 Chưa chính xác rồi, bé thử lại nhé!';
+    speak("Chưa chính xác rồi, bé thử lại nhé!");
   }
 }
 
 function home() {
   document.getElementById('quiz').style.display = 'none';
   document.getElementById('home').style.display = 'block';
+  speak("Về menu chính");
 }
 </script>
-<script>let vipVoice=null;function loadVipVoice(){if(!('speechSynthesis' in window))return;const vs=speechSynthesis.getVoices().filter(v=>v.lang.toLowerCase().includes('vi'));vipVoice=vs.find(v=>v.name.toLowerCase().includes('natural')||v.name.toLowerCase().includes('network')||v.name.toLowerCase().includes('gft'))||vs[vs.length-1]||vs[0];}if('speechSynthesis' in window){loadVipVoice();speechSynthesis.onvoiceschanged=loadVipVoice;}function docTiengVietVIP(raw){if(!('speechSynthesis' in window)||!raw)return;let txt=raw.replace(/\+/g,' cộng ').replace(/-/g,' trừ ').replace(/x|\*/gi,' nhân ').replace(/:/g,' chia ').replace(/=/g,' bằng ').replace(/[^\p{L}\p{N}\s,\.!\?]/gu,' ').trim();if(!txt||txt.length>100)return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(txt);if(vipVoice)u.voice=vipVoice;u.lang='vi-VN';u.rate=0.85;u.pitch=1.05;speechSynthesis.speak(u);}document.addEventListener('click',function(e){const el=e.target.closest('button, .card, .item, [data-speak]')||e.target;const t=(el.getAttribute('data-speak')||el.innerText||el.textContent||'').trim();docTiengVietVIP(t);});</script>`r`n</body>
+</body>
 </html>
- 
-

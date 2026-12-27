@@ -1,11 +1,19 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
-    package="com.vinh.gochoctap"
-    android:versionCode="1"
-    android:versionName="2.0-VIP">
-    <uses-sdk android:minSdkVersion="24" android:targetSdkVersion="34" />
+    package="com.vinh.gochoctap">
+
+    <queries>
+        <intent>
+            <action android:name="android.intent.action.TTS_SERVICE" />
+        </intent>
+    </queries>
+
     <application
-        android:label="Góc Học Tập Lớp 1 VI"
+        android:allowBackup="true"
+        android:icon="@mipmap/ic_launcher"
+        android:label="Góc Học Tập Lớp 1 VIP"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:supportsRtl="true"
         android:theme="@android:style/Theme.NoTitleBar.Fullscreen">
         <activity
             android:name=".MainActivity"
@@ -17,4 +25,5 @@
             </intent-filter>
         </activity>
     </application>
+
 </manifest>
